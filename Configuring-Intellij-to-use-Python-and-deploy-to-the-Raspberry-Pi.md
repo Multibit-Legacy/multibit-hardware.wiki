@@ -6,15 +6,43 @@ Here's how to get it set up.
 
 [Use these instructions](https://github.com/bitcoin-solutions/mbhd-hardware/wiki/Trezor-on-Raspberry-Pi-from-scratch) to get your RPi ready for Trezor emulation.
 
-#### Add Python plugin
+#### Install Python on your machine
+
+Most systems will have Python already, but if not just [visit the main Python site](http://python.org) and follow their instructions. 
+
+We recommend you [install `pip` and `virtualenv`](http://dabapps.com/blog/introduction-to-pip-and-virtualenv-python) to simplify the process of creating Python projects that have isolated dependencies in a similar manner to Maven in Java.
+
+#### Add the Python plugin to Intellij
 
 Install the Python plugin into Intellij using the standard method. Use Settings | Plugins | Browse repositories | "Python".
 
-#### Add Python SDK to your project
+#### Clone the Trezor emulator repo
+
+The [Trezor Emulator](https://github.com/trezor/trezor-emu) repository provides a fully operational Trezor emulator written in Python. 
+
+* Clone the repo as normal (VCS | Checkout from version control | Git) from `master`
+
+#### Attempt to run the emulator outside of the IDE in virtualenv
+
+If you are running Debian/Ubuntu/Raspbian you will be able to run the Trezor Emulator on your desktop. If not then the following will fail due to the `spidev-2.0` library requiring Linux. 
+```
+$ cd trezor-emu
+$ virtualenv env
+$ source env/bin/activate
+(env) $ pip install protobuf ecdsa
+(env) $ sudo python setup.py develop
+(env) $ ./emu.sh
+```
+If you wish to leave virtualenv use 
+```
+(env) $ deactivate
+$
+```
+#### Add Python SDK to the project
 
 * Select project settings
 * Select Platform Setting | SDKs | Add New SDK | Python SDK
-* Select local Python (2.7.1)
+* Select local Python 2.7.1+
 * Wait for configuration to complete
 
 #### Configure remote deployment to the RPi
@@ -45,4 +73,4 @@ Now each time you make a change to a local Python file, clicking CTRL+U will tri
 
 #### Test it out
 
-Try making a change to a file, say adding a `print "Hello"` to the `/trezor/__init__.py` file `main` method (observing the same indentation). Use CTRL + U, then open a normal terminal on to the RPi and run the `sudo ./rpi-serial.sh` script. If you're careful you'll see your new message appear. Try flipping back and forth between your Intellij environment and the RPi and you'll see near instant updates on restarting the script.
+Try making a change to a file, say adding a `print "Hello"` to the `/trezor/__init__.py` file `main` method (observing the same indentation). Use CTRL + U, then SSH to the RPi and run the `sudo ./rpi-serial.sh` script. If you're careful you'll see your new message appear. Try flipping back and forth between your Intellij environment and the RPi and you'll see near instant updates on restarting the script.
