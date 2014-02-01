@@ -28,7 +28,7 @@ $ python get-pip.py
 
 ```shell
 $ apt-get install python-serial
-$ pip protobuf ecdsa 
+$ pip install protobuf ecdsa 
 $ exit
 ```
 
