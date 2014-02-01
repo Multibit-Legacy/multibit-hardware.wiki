@@ -2,6 +2,10 @@
 
 Here's how to get it set up. 
 
+#### Ensure the RPi is configured for running the emulator
+
+[Use these instructions](https://github.com/bitcoin-solutions/mbhd-hardware/wiki/Trezor-on-Raspberry-Pi-from-scratch) to get your RPi ready for Trezor emulation.
+
 #### Add Python plugin
 
 Install the Python plugin into Intellij using the standard method. Use Settings | Plugins | Browse repositories | "Python".
