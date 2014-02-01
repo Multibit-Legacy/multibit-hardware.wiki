@@ -42,15 +42,16 @@ $
 
 * Select project settings
 * Select Platform Setting | SDKs | Add New SDK | Python SDK
-* Select local Python 2.7.1+
+* Select local Python 2.7.1+ (or choose a virtualenv if you prefer)
 * Wait for configuration to complete
 
 #### Configure remote deployment to the RPi
 
-* Select "Remote...."
-* Fill in the RPi IP address, username ("pi") and password ("raspberry")
-* Click "Test connection" shows "Sucessfully connected"
-* Click "OK" - Intellij uploads helper libraries to RPi via SFTP
+* Within project settings | Modules, select "Remote...."
+* Fill in the RPi IP address, username ("pi") and password ("raspberry") 
+* Click "Test connection" shows "Successfully connected"
+* Click "OK"
+* Wait for Intellij to complete uploading helper libraries to RPi via SFTP
 
 #### Add RPi to the Deployment list
 
