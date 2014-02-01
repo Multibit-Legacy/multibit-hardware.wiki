@@ -4,7 +4,7 @@ Here's how to get it set up.
 
 #### Add Python plugin
 
-Install the Python plugin into Intellij using the standard method (Settings | Plugins | Browse repositories | "Python".
+Install the Python plugin into Intellij using the standard method. Use Settings | Plugins | Browse repositories | "Python".
 
 #### Add Python SDK to your project
 
@@ -12,12 +12,15 @@ Install the Python plugin into Intellij using the standard method (Settings | Pl
 * Select Platform Setting | SDKs | Add New SDK | Python SDK
 * Select local Python (2.7.1)
 * Wait for configuration to complete
+
+#### Configure remote deployment to the RPi
+
 * Select "Remote...."
 * Fill in the RPi IP address, username ("pi") and password ("raspberry")
 * Click "Test connection" shows "Sucessfully connected"
 * Click "OK" - Intellij uploads helper libraries to RPi via SFTP
 
-#### Add Raspberry Pi to the Deployment list
+#### Add RPi to the Deployment list
 
 * Select Settings | Deployment 
 * Add deployment "Trezor"
