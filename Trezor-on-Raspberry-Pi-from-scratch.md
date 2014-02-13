@@ -64,9 +64,9 @@ python trezor/__init__.py -v -s -t socket -p 0.0.0.0:3000 -d -dt socket -dp 0.0.
 
 Now when you execute `sudo ./rpi-serial.sh` you'll see the unit start as before, but now port 3000 on the RPi is listening for protocol buffer messages. 
 
-You are now in a position to try out the Shield using Trezorj on your development machine communicating over TCP/IP to your RPi via Ethernet. 
+You are now in a position to try out the Shield using MBHD Hardware on your development machine communicating over TCP/IP to your RPi via Ethernet. 
 
-Take a look at the `/trezorj-examples` module for some code.
+Take a look at the `/examples` module for some code.
 
 #### Get the Shield to work over USB
 
@@ -96,6 +96,6 @@ The RPi comes with `getty` configured to provide a login prompt over the serial 
 
 With this configuration you will still get the startup messages going via the serial port, but the desktop machine can safely ignore them.
 
-You are now in a position to try out the Shield using Trezorj on your development machine communicating over USB.
+You are now in a position to try out the Shield using MBHD Hardware on your development machine communicating over USB.
 
-Take a look at the `/trezorj-examples` module for some code.
+Take a look at the `/examples` module for some code.
