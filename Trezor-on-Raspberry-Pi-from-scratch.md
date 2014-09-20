@@ -54,7 +54,7 @@ $ cd trezor-emu
 $ sudo python setup.py develop
 $ sudo ./rpi-serial.sh
 ```
-If all has worked correctly you should see the Trezor shield logo on the OLED display. You need `sudo` to enable the Shield to communicate over the serial port.
+If all has worked correctly you should see the Trezor initialisation message on the OLED display. You need `sudo` to enable the Shield to communicate over the serial port.
 
 #### Get the Shield to work over IP
  
