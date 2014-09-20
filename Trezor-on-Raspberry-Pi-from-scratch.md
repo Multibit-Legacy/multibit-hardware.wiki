@@ -92,7 +92,7 @@ You can test this by using the one of the following shell commands
 * `system_profiler SPUSBDataType` for Mac
 * `reg query hklm\system\currentcontrolset\enum\usbstor /s` for Windows (untested so might be a better way)
 
-You'll see a device with VendorID of `0x10c4` and ProductID of `0xea80` if the RPi + Shield has correctly registered on the USB. 
+You'll see a device with VendorID of `0x10c4` and ProductID of `0xea80` (Silicon Laboratories) if the RPi + Shield has correctly registered on the USB. 
 
 It won't be running at this stage so it is necessary to open a shell to the RPi as usual and use the original `rpi-serial.sh` script:
 
