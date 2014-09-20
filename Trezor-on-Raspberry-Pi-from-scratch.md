@@ -75,9 +75,18 @@ Take a look at the `/examples` module for some code.
 
 #### Get the Shield to work over USB
 
-Clearly communicating with the socket interface is not a good simulation of the actual device in a real life situation. You don't even need an RPi + Shield since you can just run the `trezor-emu` application directly from your desktop instead.
+Clearly communicating with the socket interface is not a good simulation of the actual device in a real life situation. You don't even need an RPi + Shield since you can just run the `trezor-emu` application directly from your Linux desktop instead (OS X doesn't play nicely with the python serial library).
 
-Attaching a network cable into the RPi and applying power from your desktop via the Shield USB socket will enable the Shield to present itself to your desktop machine as a USB Human Interface Device (HID). You can test this by using the one of the following shell commands
+Attaching an Ethernet cable into the RPi and applying power from your desktop via the Shield USB socket will enable the Shield to present itself to your desktop machine as a USB Human Interface Device (HID). 
+
+You will need to modify the `rpi-serial.sh` script to include a different transport:
+
+```shell
+# run trezor daemon
+python trezor/__init__.py -v -s
+```
+
+You can test this by using the one of the following shell commands
 
 * `lsusb` for Linux
 * `system_profiler SPUSBDataType` for Mac
