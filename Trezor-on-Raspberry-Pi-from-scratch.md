@@ -1,6 +1,11 @@
 How to get the Trezor Python library working on the Raspberry Pi from scratch
 
-Fire up the RPi and bring up a terminal.
+Fire up the RPi with an Ethernet cable inserted and bring up a terminal
+
+```
+$ ssh pi@<ip.address.from.router>
+Password: raspberry
+```
 
 #### Install Python and git support
 
