@@ -23,8 +23,7 @@ $ apt-get install git-core
 #### Install Python and pip
 
 ```shell
-$ apt-get install python-dev
-$ apt-get install python-setuptools
+$ apt-get install python-dev python-setuptools screen
 $ curl -O https://raw.github.com/pypa/pip/master/contrib/get-pip.py
 $ python get-pip.py
 ```
