@@ -111,4 +111,15 @@ With this configuration you will still get the startup messages going via the se
 
 You are now in a position to try out the Shield using MBHD Hardware on your development machine communicating over USB.
 
-Take a look at the `/examples` module for some code.
+##### Enabling autoboot and continuous update
+
+The Trezor emulator comes with a handy script to ensure that the latest code is running and to set your RPi to automatically boot into a USB mode. Here are the commands:
+
+```
+sudo ln -s /home/pi/trezor-emu/rpi-init /etc/init.d/trezor
+sudo update-rc.d trezor defaults
+```
+
+##### Working with examples
+
+Take a look at the `/examples` module for some code covering production Trezors over USB, RPi+Shield Trezor emulation over USB and socket.
