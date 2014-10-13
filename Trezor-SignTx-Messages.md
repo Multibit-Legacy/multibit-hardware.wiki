@@ -1,4 +1,4 @@
-Here is an example of the messages that pass back and forth between a Trezor and MultiBit Hardware during the sign transaction use case.
+Here is an example of the Trezor signing workflow detailing the messages that pass back and forth between a Trezor and MultiBit Hardware.
 
 This approach allows the Trezor, which has very limited internal capacity, to sign arbitrarily large transactions by breaking the exploration
 of the proposed transaction into manageable chunks. Essentially the Trezor explores the transactions hanging off the inputs to the proposed
