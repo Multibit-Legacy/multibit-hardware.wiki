@@ -10,7 +10,10 @@ MultiBit Hardware will run standalone so you are under no obligation to integrat
 
 ### How do I use it?
 
-MBHD Hardware is built with Maven so you can just include the `core` as a dependency. Then you can choose which devices you want to support. At the moment the Trezor "Shield" board on a Raspberry Pi is available over USB HID and sockets, and shortly the main Trezor device will be implemented. 
+MBHD Hardware is built with Maven so you can just include the `core` as a dependency. Then you can choose which devices you want to support. At the moment the following devices are supported:
+
+* Trezor V1 production (USB HID)
+* Trezor "Shield" board on a Raspberry Pi (USB HID and socket)
 
 More hardware wallets will come in time.
 
@@ -27,7 +30,7 @@ More hardware wallets will come in time.
 
 In general you will work with the following top-level objects:
 
-* `HardwareWalletFactory` - to provide you with a variety of different connection types (USB, Socket etc)
+* `HardwareWallets` - to provide you with a variety of different connection types (USB, Socket etc)
 * `HardwareWallet` - the interface for the device allowing you to add a listener and send a message
 * `HardwareWalletEvent` - received as a result of something occurring on the hardware (new message, USB signalling etc)
 * `HardwareWalletMessage` - top-level class containing the protocol buffer message payload
@@ -39,24 +42,70 @@ That's pretty much it. Obviously you'll want to dig in deeper to `HardwareWallet
 Here's a typical example of the API in action:
 
 ```java
+// Use factory to statically bind the specific hardware wallet
+TrezorV1HidHardwareWallet wallet = HardwareWallets.newUsbInstance(
+  TrezorV1HidHardwareWallet.class,
+  Optional.<Integer>absent(),
+  Optional.<Integer>absent(),
+  Optional.<String>absent()
+);
 
-// Create a socket Trezor
-HardwareWallet trezor = HardwareWalletFactory.INSTANCE.newSocketTrezor(host, port);
+// Wrap the hardware wallet in a suitable client to simplify message API
+HardwareWalletClient client = new TrezorHardwareWalletClient(wallet);
 
+// Wrap the client in a service for high level API suitable for downstream applications
+hardwareWalletService = new HardwareWalletService(client);
 
-// Set up an executor service to monitor Trezor events
-createTrezorEventExecutorService();
+// Register for the high level hardware wallet events
+HardwareWalletService.hardwareWalletEventBus.register(this);
 
-// Connect
-trezor.connect();
+// Start the service
+hardwareWalletService.start();
 
-// Send a message
-trezor.sendMessage(TrezorMessage.Ping.getDefaultInstance());
 ```
 
-The above is a snippet from the [Rasberry Pi Shield Example](https://github.com/bitcoin-solutions/trezorj/blob/master/trezorj-examples/src/main/java/uk/co/bsol/trezorj/examples/rpi/RaspberryPiShieldExample.java).
+Subscribe to Guava events coming from the Trezor client as follows:
+
+```java
+@Subscribe
+public void onHardwareWalletEvent(HardwareWalletEvent event) {
+
+  switch (event.getEventType()) {
+    case SHOW_DEVICE_DETACHED:
+      // Wait for device to be connected
+      break;
+    case SHOW_DEVICE_READY:
+      // Get some information about the device
+      Features features = hardwareWalletService.getContext().getFeatures().get();
+      log.info("Features: {}", features);
+      // Treat as end of example
+      System.exit(0);
+      break;
+    case SHOW_DEVICE_FAILED:
+      // Treat as end of example
+      System.exit(-1);
+      break;
+  }
+
+}
+```
+
+There are many examples in the examples module that guide you through various use cases such as:
+
+* Attachment/detachment detection
+* Wipe device to factory settings
+* Load wallet with known seed phrase (insecure)
+* Create wallet on device with PIN and external entropy (secure)
+* Request address using chain code
+* Request public key using chain code
+* Sign transaction (integrates with [Bitcoinj](http://bitcoinj.org) `Transaction`)
+* Request cipher key (deterministically encrypt/decrypt based on a chain code)
+* Sign message using chain code
+* Change PIN
 
 #### Where next?
+
+If you have a production Trezor you'll want to review the example code. So long as you have your original seed phrase safe you will be able to restore your device, but we do recommend that you set aside a dedicated device for test and development purposes.
 
 If you have a Raspberry Pi and a Shield device, you'll want to read [Trezor on Raspberry Pi from scratch](https://github.com/bitcoin-solutions/mbhd-hardware/wiki/Trezor-on-Raspberry-Pi-from-scratch).
 
