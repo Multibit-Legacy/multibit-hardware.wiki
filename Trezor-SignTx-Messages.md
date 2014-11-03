@@ -1,11 +1,8 @@
 Here is an example of the Trezor signing workflow detailing the messages that pass back and forth between a Trezor and MultiBit Hardware.
 
-This approach allows the Trezor, which has very limited internal capacity, to sign arbitrarily large transactions by breaking the exploration
-of the proposed transaction into manageable chunks. Essentially the Trezor explores the transactions hanging off the inputs to the proposed
-transaction verifying their signatures and hashes.
+This approach allows the Trezor, which has very limited internal capacity, to sign arbitrarily large transactions by breaking the exploration of the proposed transaction into manageable chunks. Essentially the Trezor explores the transactions hanging off the inputs to the proposed transaction verifying their signatures and hashes.
 
-When all the transactions have been explored it will begin the signing process (asking the user to confirm each output) and deliver each
-input signature in a separate message. This again allows arbitrarily large transactions to be processed in smaller pieces.
+When all the transactions have been explored it will begin the signing process (asking the user to confirm each output) and deliver each input signature in a separate message. This again allows arbitrarily large transactions to be processed in smaller pieces.
 
 #### > SignTx
 
@@ -33,13 +30,20 @@ Request input 0 on proposed Tx.
     
 ### > TxAck
     
-Input 0 on proposed Tx has 1 input of type SPENDADDRESS on Tx:8742badeb461c3502f0a84c9df41b73eda7e88b978aa323aa8871c108df27e0e    
+Input 0 on proposed Tx has 1 input of type SPENDADDRESS on Tx:8742badeb461c3502f0a84c9df41b73eda7e88b978aa323aa8871c108df27e0e. 
+This spends to our address 44'/0'/0'/0/0.
     
     > Message:TxAck
       tx_=
         bin_outputs_count: 0
         inputs_cnt: 0
         inputs_count: 1
+          sequence: 0
+          addressN: 8000002c (44')
+          addressN: 80000000 (0')
+          addressN: 80000000 (0')
+          addressN: 0
+          addressN: 0
           prev_hash: 8742badeb461c3502f0a84c9df41b73eda7e88b978aa323aa8871c108df27e0e
           prev_index: 0
           script_type: SPENDADDRESS
