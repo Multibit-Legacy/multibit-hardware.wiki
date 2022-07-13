@@ -1,6 +1,6 @@
 ### What is MBHD Hardware?
 
-MBHD Hardware is a support library, written in Java, that simplifies the code required to talk to a Bitcoin hardware wallet and links it into the main MultiBit HD application. One example provided is for the popular [Bitcoin Trezor](http://www.bitcointrezor.com/) device.
+MBHD Hardware is a support library, written in Java, that simplifies the code required to talk to a Bitcoin hardware wallet and links it into the main MultiBit HD application. One example provided is for the popular [Bitcoin Trezor](https://bit.ly/3Ro87p7) device.
 
 ### Why should I use it?
 
